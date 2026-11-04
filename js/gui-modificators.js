@@ -19,9 +19,13 @@ function add_title_edit_links( row ) {
 	var Ausdruck = new RegExp(reg, "i");
 	var post_id = Ausdruck.exec(row.id)[1];
 	jQuery("a[href*='post.php?post='].row-title, a[href*='post.php?action=edit&post='].row-title, a[href*='page.php?action=edit&post='].row-title", row).each(function() {
-		var title = jQuery(this).html();
-		title = title.replace(/— /g, "");
-		jQuery(this).after(' <a href="javascript:void(0);" onclick="ame_title_edit(' + post_id + ', \'' + title + '\', \'' + ameAjaxL10n.postType + '\');"><img src="' + ameAjaxL10n.imgUrl + 'edit_small.gif" border="0" alt="' + ameAjaxL10n.Edit + '" title="' + ameAjaxL10n.Edit + '" /></a>');
+		var title = jQuery(this).text().replace(/— /g, "");
+		var $img = jQuery('<img>', { src: ameAjaxL10n.imgUrl + 'edit_small.gif', border: 0, alt: ameAjaxL10n.Edit, title: ameAjaxL10n.Edit });
+		var $link = jQuery('<a>', { href: 'javascript:void(0);' }).append($img).on('click', function(e) {
+			e.preventDefault();
+			ame_title_edit(post_id, title, ameAjaxL10n.postType);
+		});
+		jQuery(this).after(' ', $link);
 	});
 }
 

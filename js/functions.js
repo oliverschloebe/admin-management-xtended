@@ -269,13 +269,12 @@ function ame_ajax_set_postdate( post_id, pickedDate, posttype ) {
 
 function ame_title_edit( cat_id, title_text, posttype ) {
 	var anz_cols = jQuery('.widefat:first thead th:visible').length;
-	var addHTML = '<tr id="alter' + posttype + '-' + cat_id + '" class="author-other status-publish" valign="middle" style="display:none;"><td colspan="' + anz_cols + '" align="center"><input type="text" value="' + unescape(title_text) + '" size="50" id="ame_title' + cat_id + '" /> <div class="button-group"><input value="' + ameAjaxL10n.Save + '" class="button button-primary primary" type="button" onclick="ame_ajax_title_save(\'' + cat_id + '\', \'' + posttype + '\');" /><input value="' + ameAjaxL10n.Cancel + '" class="button button-secondary secondary" type="button" onclick="ame_edit_cancel(\'' + cat_id + '\');" /></div></td></tr>';
-	//jQuery("#" + posttype + "-" + cat_id).after( addHTML );
+	var addHTML = '<tr id="alter' + posttype + '-' + cat_id + '" class="author-other status-publish" valign="middle" style="display:none;"><td colspan="' + anz_cols + '" align="center"><input type="text" size="50" id="ame_title' + cat_id + '" /> <div class="button-group"><input value="' + ameAjaxL10n.Save + '" class="button button-primary primary" type="button" onclick="ame_ajax_title_save(\'' + cat_id + '\', \'' + posttype + '\');" /><input value="' + ameAjaxL10n.Cancel + '" class="button button-secondary secondary" type="button" onclick="ame_edit_cancel(\'' + cat_id + '\');" /></div></td></tr>';
 	jQuery("#" + posttype + "-" + cat_id).fadeOut( function() {
 		jQuery("#" + posttype + "-" + cat_id).after( addHTML );
+		jQuery("#ame_title" + cat_id).val( title_text );
 		jQuery("#alter" + posttype + "-" + cat_id).fadeIn();
 	});
-	//jQuery("#" + posttype + "-" + cat_id).hide();
 }
 
 function ame_ajax_title_save( cat_id, posttype ) {

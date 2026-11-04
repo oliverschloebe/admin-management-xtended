@@ -104,6 +104,9 @@ Please visit [the official website](https://www.schloebe.de/wordpress/admin-mana
 
 == Changelog ==
 
+= 2.5.4 =
+- FIXED: Stored Cross-Site Scripting Vulnerability (CWE-79 - SYSS-2026-083)
+
 = 2.5.3 =
 * FIXED: WordPress 7.1 compatibility
 * FIXED: Broken Access Control in inline visibility toggle - Contributors could publish posts by bypassing the publish_posts check
