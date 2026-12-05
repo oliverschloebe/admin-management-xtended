@@ -1,9 +1,9 @@
 <?php
 /*
 Plugin Name: Admin Management Xtended
-Version: 2.5.4
+Version: 2.5.5
 Plugin URI: https://www.schloebe.de/wordpress/admin-management-xtended-plugin/
-Description: <strong>WordPress 4.3+ only.</strong> Extends admin functionalities by introducing: toggling post/page visibility inline, changing page order with drag'n'drop, inline category management, inline tag management, changing publication date inline, changing post slug inline, toggling comment status open/closed, hide draft posts, change media order, change media description inline, toggling link visibility, changing link categories
+Description: <strong>WordPress 6.7+ only.</strong> Extends admin functionalities by introducing: toggling post/page visibility inline, changing page order with drag'n'drop, inline category management, inline tag management, changing publication date inline, changing post slug inline, toggling comment status open/closed, hide draft posts, change media order, change media description inline, toggling link visibility, changing link categories
 Author: Oliver Schl&ouml;be
 Author URI: https://www.schloebe.de/
 Text Domain: admin-management-xtended
@@ -38,12 +38,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 /**
  * Define the plugin version
  */
-const AME_VERSION = "2.5.4";
+const AME_VERSION = "2.5.5";
 
 /**
  * Define the global var AMEISWP43, returning bool if WP 4.3 or higher is running
  */
 define('AMEISWP43', version_compare($GLOBALS['wp_version'], '4.2.999', '>'));
+define('AMEISWP67', version_compare($GLOBALS['wp_version'], '6.7', '>=') || 0 === strpos($GLOBALS['wp_version'], '6.7-'));
 
 if( !function_exists( 'is_plugin_active' ) ) {
 	require_once( ABSPATH . '/wp-admin/includes/plugin.php' );
@@ -101,7 +102,7 @@ class AdminManagementXtended {
 			add_action('admin_notices', array(&$this, 'wpBTMIncompCheck'));
 		}
 
-		if ( !AMEISWP43 ) {
+		if ( !AMEISWP67 ) {
 			add_action('admin_notices', array(&$this, 'wpVersionFailed'));
 			return;
 		}
@@ -196,13 +197,13 @@ class AdminManagementXtended {
 	/**
  	* Checks for the version of WordPress,
  	* and adds a message to inform the user
- 	* if WP version is >= 4.3 which isnt supported
+	* if WP version is below 6.7
  	*
  	* @since 2.4.0
  	* @author wordpress@schloebe.de
  	*/
 	function wpVersionFailed() {
-		echo "<div id='amewpversionfailedmessage' class='error fade'><p>" . sprintf(__("<strong>Admin Management Xtended</strong> 2.4.0 and above require at least WordPress 4.3! If you're still using a WP version prior to 4.3, please <a href='%s'>use Admin Management Xtended version 2.3.9.4</a>! Consider updating to the latest WP version for your own safety!", 'admin-management-xtended'), 'https://downloads.wordpress.org/plugin/admin-management-xtended.zip') . "</p></div>";
+		echo "<div id='amewpversionfailedmessage' class='error fade'><p>" . __("<strong>Admin Management Xtended</strong> requires at least WordPress 6.7. Please update WordPress to use this plugin.", 'admin-management-xtended') . "</p></div>";
 	}
 
 	/**

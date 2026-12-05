@@ -2,8 +2,8 @@
 Contributors: Alphawolf
 Donate link: https://www.schloebe.de/donate/
 Tags: admin, cms, drag-and-drop, drag drop
-Requires at least: 4.3
-Tested up to: 7.1
+Requires at least: 6.7
+Tested up to: 7.2
 Stable tag: trunk
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -16,7 +16,7 @@ As a whole, the new WordPress Admin panel is organized fairly well, however when
 
 It adds some icons to the posts/pages management panel with **AJAX-driven** CMS-known functions like toggling post/page visibility, changing publication date and title **without having to open the edit screens or reload the page**, **plus changing page order with drag'n'drop**, inline category management and inline tag management, plus much more.
 
-[Developer on Twitter](https://twitter.com/wpseek "Developer on Twitter") [Developer on Bluesky](https://bsky.app/profile/cyberblitzbirne.bsky.social "Developer on Bluesky")
+[Developer on X](https://x.com/wpseek "Developer on X") [Developer on Bluesky](https://bsky.app/profile/cyberblitzbirne.bsky.social "Developer on Bluesky")
 
 **Looking for more WordPress plugins? Visit [www.schloebe.de/portfolio/](https://www.schloebe.de/portfolio/)**
 
@@ -103,6 +103,11 @@ Please visit [the official website](https://www.schloebe.de/wordpress/admin-mana
 4. Installation finished.
 
 == Changelog ==
+
+= 2.5.5 =
+* CHANGED: Minimum required WordPress version is now 6.7.
+* FIXED: WordPress 7.2 compatibility
+* FIXED: Replaced deprecated jQuery event APIs in admin scripts in preparation for the jQuery 4 transition.
 
 = 2.5.4 =
 * FIXED: Stored Cross-Site Scripting Vulnerability (CWE-79 - SYSS-2026-083)

@@ -1,3 +1,5 @@
+var ajaxurl, ameAjaxL10n, ameAjaxSec, sack, tb_init, tb_remove;
+
 function re_init() {
    tb_init('a.thickbox, area.thickbox, input.thickbox');
 }
@@ -8,10 +10,10 @@ function ame_ajax_form_mediadesc( postid, mediadesc ) {
 	var revert_ame_e = ame_e.html();
 	ame_e.html('<input type="text" id="ame-new-mediadesc' + postid + '" value="" style="font-size:0.8em;" /> <a href="javascript:void(0);" id="ame_mediadesc_save' + postid + '"><img src="' + ameAjaxL10n.imgUrl + 'save_small.gif" border="0" alt="' + ameAjaxL10n.Save + '" title="' + ameAjaxL10n.Save + '" /></a> <a href="javascript:void(0);" id="ame_mediadesc_cancel' + postid + '"><img src="' + ameAjaxL10n.imgUrl + 'cancel_small.gif" border="0" alt="' + ameAjaxL10n.Cancel + '" title="' + ameAjaxL10n.Cancel + '" /></a>');
 	jQuery('input#ame-new-mediadesc' + postid).val( ame_text );
-	jQuery('#ame_mediadesc' + postid + ' #ame_mediadesc_cancel' + postid).click(function() {
+	jQuery('#ame_mediadesc' + postid + ' #ame_mediadesc_cancel' + postid).on('click', function() {
 		ame_e.html( revert_ame_e );
 	});
-	jQuery('#ame_mediadesc' + postid + ' #ame_mediadesc_save' + postid).click(function() {
+	jQuery('#ame_mediadesc' + postid + ' #ame_mediadesc_save' + postid).on('click', function() {
 		var new_mediadesc = jQuery('input#ame-new-mediadesc' + postid).val();
 		mediadescSpanFadeOut( postid, new_mediadesc );
 	});
@@ -39,10 +41,10 @@ function ame_ajax_form_tags( postid, posttags ) {
 	var ame_e = jQuery('#ame_tags' + postid);
 	var revert_ame_e = ame_e.html();
 	ame_e.html('<input type="text" id="ame-new-tags' + postid + '" value="' + posttags + '" style="font-size:0.8em;width:75%;" /> <a href="javascript:void(0);" id="ame_tag_save' + postid + '"><img src="' + ameAjaxL10n.imgUrl + 'save_small.gif" border="0" alt="' + ameAjaxL10n.Save + '" title="' + ameAjaxL10n.Save + '" /></a> <a href="javascript:void(0);" id="ame_tag_cancel' + postid + '"><img src="' + ameAjaxL10n.imgUrl + 'cancel_small.gif" border="0" alt="' + ameAjaxL10n.Cancel + '" title="' + ameAjaxL10n.Cancel + '" /></a>');
-	jQuery('#ame_tags' + postid + ' #ame_tag_cancel' + postid).click(function() {
+	jQuery('#ame_tags' + postid + ' #ame_tag_cancel' + postid).on('click', function() {
 		ame_e.html( revert_ame_e );
 	});
-	jQuery('#ame_tags' + postid + ' #ame_tag_save' + postid).click(function() {
+	jQuery('#ame_tags' + postid + ' #ame_tag_save' + postid).on('click', function() {
 		var new_tags = jQuery('input#ame-new-tags' + postid).val();
 		tagSpanFadeOut( postid, new_tags );
 	});
@@ -96,7 +98,7 @@ function ame_ajax_get_categories( postid ) {
 	ame_sack.onError = function() { alert('Ajax error on getting categories') };
 	ame_sack.onCompletion = function() {
 		jQuery('#categorychoosewrap' + postid).html( ame_sack.response );
-		jQuery('#thickboxlink' + postid).delay(500).click();
+		jQuery('#thickboxlink' + postid).delay(500).trigger('click');
 	};
 	ame_sack.runAJAX();
 	

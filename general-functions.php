@@ -966,9 +966,9 @@ jQuery(document).ready(function() {
 	ame_roll_through_author_rows();
 	ame_roll_through_revision_rows();
 	
-	jQuery(".widefat tr").hover(function() {
+	jQuery(".widefat tr").on("mouseenter", function() {
           jQuery(this).find("td.ame_sort").addClass("ame_handleDrag");
-    }, function() {
+    }).on("mouseleave", function() {
           jQuery(this).find("td.ame_sort").removeClass("ame_handleDrag");
     });
 });

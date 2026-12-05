@@ -1,9 +1,13 @@
+var ajaxurl, ameAjaxL10n, ameAjaxSec, sack, adminpage, tb_init, tb_remove, ame_title_edit, re_init, jQuery;
+
 function add_author_edit_links( row ) {
 	var reg = ameAjaxL10n.postType + "-([0-9]+)";
 	var Ausdruck = new RegExp(reg, "i");
 	var post_id = Ausdruck.exec(row.id)[1];
 	jQuery("td.column-author a[href*='edit.php?post_type='], td.column-author a[href*='edit.php?author='], td.column-author a[href*='edit-pages.php?author=']", row).each(function() {
-		jQuery(this).after(' <a href="javascript:void(0);" onclick="ame_author_edit(' + post_id + ', \'' + ameAjaxL10n.postType + '\');"><img src="' + ameAjaxL10n.imgUrl + 'edit_small.gif" border="0" alt="' + ameAjaxL10n.Edit + '" title="' + ameAjaxL10n.Edit + '" style="float:none;" /></a>');
+		var $link = jQuery('<a>', { href: 'javascript:void(0);', onclick: 'ame_author_edit(' + post_id + ', \'' + ameAjaxL10n.postType + '\');' })
+			.append(jQuery('<img>', { src: ameAjaxL10n.imgUrl + 'edit_small.gif', border: 0, alt: ameAjaxL10n.Edit, title: ameAjaxL10n.Edit }));
+		jQuery(this).after(' ', $link);
 	});
 }
 
@@ -55,7 +59,7 @@ function ame_roll_through_revision_rows() {
 }
 
 function ame_taxonomy_edit( id ) {
-	jQuery('tr#tag-' + id).find('.row-actions .editinline').click();
+	jQuery('tr#tag-' + id).find('.row-actions .editinline').trigger('click');
 }
 
 function add_taxonomy_edit_links( row ) {
@@ -65,7 +69,9 @@ function add_taxonomy_edit_links( row ) {
 	jQuery("a[href*='edit-tags.php?action=edit&taxonomy='].row-title", row).each(function() {
 		var title = jQuery(this).html();
 		title = title.replace(/— /g, "");
-		jQuery(this).after(' <a href="javascript:void(0);" onclick="ame_taxonomy_edit(' + post_id + ');"><img src="' + ameAjaxL10n.imgUrl + 'edit_small.gif" border="0" alt="' + ameAjaxL10n.Edit + '" title="' + ameAjaxL10n.Edit + '" /></a>');
+		var $link = jQuery('<a>', { href: 'javascript:void(0);', onclick: 'ame_taxonomy_edit(' + post_id + ');' })
+			.append(jQuery('<img>', { src: ameAjaxL10n.imgUrl + 'edit_small.gif', border: 0, alt: ameAjaxL10n.Edit, title: ameAjaxL10n.Edit }));
+		jQuery(this).after(' ', $link);
 	});
 }
 

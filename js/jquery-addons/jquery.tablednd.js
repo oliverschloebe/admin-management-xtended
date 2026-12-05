@@ -111,8 +111,8 @@ jQuery.tableDnD = {
         // Now we need to capture the mouse up and mouse move event
         // We can use bind so that we don't interfere with other event handlers
         jQuery(document)
-            .bind('mousemove', jQuery.tableDnD.mousemove)
-            .bind('mouseup', jQuery.tableDnD.mouseup);
+            .on('mousemove', jQuery.tableDnD.mousemove)
+            .on('mouseup', jQuery.tableDnD.mouseup);
 
         // Don't break the chain
         return this;
@@ -126,7 +126,7 @@ jQuery.tableDnD = {
 			var cells = jQuery("td."+table.tableDnDConfig.dragHandle, table);
 			cells.each(function() {
 				// The cell is bound to "this"
-                jQuery(this).mousedown(function(ev) {
+                    jQuery(this).on('mousedown', function(ev) {
                     jQuery.tableDnD.dragObject = this.parentNode;
                     jQuery.tableDnD.currentTable = table;
                     jQuery.tableDnD.mouseOffset = jQuery.tableDnD.getMouseOffset(this, ev);
@@ -144,7 +144,7 @@ jQuery.tableDnD = {
 				// Iterate through each row, the row is bound to "this"
 				var row = jQuery(this);
 				if (! row.hasClass("nodrag")) {
-	                row.mousedown(function(ev) {
+                    row.on('mousedown', function(ev) {
 	                    if (ev.target.tagName == "TD") {
 	                        jQuery.tableDnD.dragObject = this;
 	                        jQuery.tableDnD.currentTable = table;
